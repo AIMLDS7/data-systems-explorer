@@ -6,6 +6,12 @@ Database Explorer is a visual, beginner-friendly field guide to database types. 
 
 The project is intentionally static and open to learners: the guide works without a login, server, or database setup.
 
+## Live guide
+
+Explore the published site: **[Database Explorer](https://aimlds7.github.io/database-explorer/)**.
+
+The public source repository is [AIMLDS7/database-explorer](https://github.com/AIMLDS7/database-explorer). A push to `main` runs the project checks and deploys the site through GitHub Actions.
+
 ## Open the guide
 
 This is a static site with no build step or server. Open index.html in a modern browser, or publish the repository with GitHub Pages.
@@ -41,7 +47,7 @@ The interaction and markup checks use Node.js built-ins only:
 1. Push the project to the main branch.
 2. In **Settings → Pages**, choose **GitHub Actions** as the source if it is not already selected.
 3. Open the **Publish Database Explorer** workflow in the Actions tab and wait for the deployment job to finish.
-4. Add the verified Pages URL near the top of this README.
+4. Open the deployment URL shown in the workflow summary and check the page on desktop and mobile.
 
 See the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages) for current instructions.
 
@@ -71,3 +77,4 @@ Suggestions, corrections, accessibility improvements, translations, and new exam
 ## Reuse
 
 Source code is available under the MIT License in LICENSE. Educational text, diagrams, and exercises are available under CC BY 4.0; see LICENSE-CONTENT.md. Keep attribution and license notices when reusing the learning material.
+
