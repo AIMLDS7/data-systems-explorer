@@ -54,6 +54,22 @@ function selectLayer(button){
 }
 document.querySelectorAll(".layer-card").forEach(button=>{button.addEventListener("click",()=>selectLayer(button));button.addEventListener("keydown",event=>{if(event.key!=="Enter"&&event.key!==" ")return;event.preventDefault();selectLayer(button);});});
 
+const reserveDetails={
+ fcr:{label:"FREQUENCY CONTAINMENT RESERVE",title:"Contain the frequency change.",copy:"After a system imbalance, qualified resources automatically change active power to help contain and stabilize frequency. The data story follows frequency, measured battery power, available reserve, state of charge, and equipment limits.",inputs:"Frequency + battery MW + state of charge + available headroom + timestamp + quality",stores:"Fast telemetry stream and time-series history; relational records for prequalification, availability, obligations, and audit.",handoff:"FREQUENCY / ASSET SIGNAL → LOCAL BATTERY CONTROL → METERED RESPONSE + HISTORY"},
+ afrr:{label:"AUTOMATIC FREQUENCY RESTORATION RESERVE",title:"Restore frequency and area balance.",copy:"A control-area process sends an automatic activation signal to qualified resources. A battery follows its permitted setpoint so the system can restore frequency and scheduled balance, while helping replace previously activated containment reserve. Signal format and timings depend on the market.",inputs:"Activation signal + requested MW + battery MW + state of charge + limits + delivery interval",stores:"Ordered control events and time-series response; relational records for reserve capacity, bids, awards, activation, settlement, and audit.",handoff:"CONTROL-AREA SIGNAL → AUTHORIZED SITE EMS → METERED DELIVERY + SETTLEMENT"}
+};
+function selectReserve(tab){
+ const d=reserveDetails[tab.dataset.reserve];
+ const tabs=Array.from(document.querySelectorAll(".reserve-tab"));
+ tabs.forEach(item=>{const on=item===tab;item.classList.toggle("selected",on);item.setAttribute("aria-selected",String(on));item.tabIndex=on?0:-1;});
+ document.getElementById("reserve-panel").setAttribute("aria-labelledby",tab.id);
+ ["reserve-label","reserve-title","reserve-copy","reserve-inputs","reserve-stores","reserve-handoff"].forEach((id,index)=>{document.getElementById(id).textContent=[d.label,d.title,d.copy,d.inputs,d.stores,d.handoff][index];});
+}
+document.querySelectorAll(".reserve-tab").forEach((tab,index,tabs)=>{
+ tab.addEventListener("click",()=>selectReserve(tab));
+ tab.addEventListener("keydown",event=>{if(event.key!=="ArrowRight"&&event.key!=="ArrowLeft")return;event.preventDefault();const step=event.key==="ArrowRight"?1:-1;const next=tabs[(index+step+tabs.length)%tabs.length];selectReserve(next);next.focus();});
+});
+
 const stackNeeds={
  catalog:{name:"Document store",engine:"MongoDB",data:"book variants",why:"Keep variable book details in documents; keep order and payment ownership in PostgreSQL."},
  cart:{name:"Key-value store",engine:"Redis",data:"cart + session",why:"Cache short-lived cart and session data; PostgreSQL remains the durable source for completed orders."},
@@ -75,3 +91,4 @@ function renderStack(){
 }
 document.querySelectorAll(".stack-toggle").forEach(button=>button.addEventListener("click",()=>{const pressed=button.getAttribute("aria-pressed")==="true";button.setAttribute("aria-pressed",String(!pressed));button.querySelector("i").textContent=pressed?"+":"✓";renderStack();}));
 renderStack();
+
