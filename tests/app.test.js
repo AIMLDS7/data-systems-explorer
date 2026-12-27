@@ -16,8 +16,13 @@ function element(dataset = {}) {
   const attributes = {};
   const listeners = {};
   const nestedIcon = { textContent: "" };
+  let text = "";
   return {
-    dataset, attributes, listeners, hidden: false, textContent: "", innerHTML: "", tabIndex: 0, value: "",
+    dataset, attributes, listeners, hidden: false, innerHTML: "", tabIndex: 0, value: "", style: {}, children: [],
+    get textContent() { return text; },
+    set textContent(value) { text = String(value); this.children = []; },
+    appendChild(child) { this.children.push(child); return child; },
+    replaceChildren(...nodes) { this.children = nodes; text = ""; },
     classList: {
       toggle(name, force) {
         const enabled = force === undefined ? !classes.has(name) : force;
@@ -64,26 +69,34 @@ const selectors = {
 };
 const ids = {};
 [
-  "detail-no", "detail-title", "detail-summary", "detail-example", "detail-fit", "detail-tags",
+  "detail-no", "detail-title", "detail-summary", "detail-example", "detail-fit", "detail-tags", "detail-tradeoff",
   "shape-label", "shape-title", "shape-copy", "shape-question", "preview-label", "preview-code",
   "need", "rec-no", "rec-icon", "rec-title", "rec-copy", "rec-example",
   "stack-count", "stack-nodes", "stack-rationale", "stack-warning",
   "layer-step", "layer-title", "layer-connection", "layer-input", "layer-work", "layer-output",
-  "reserve-panel", "reserve-label", "reserve-title", "reserve-copy", "reserve-inputs", "reserve-stores", "reserve-handoff"
+  "reserve-panel", "reserve-label", "reserve-title", "reserve-copy", "reserve-inputs", "reserve-stores", "reserve-handoff",
+  "copy-shape", "layer-prev", "layer-next", "layer-position", "stack-complexity", "stack-meter", "stack-reset", "scroll-progress"
 ].forEach(id => { ids[id] = element(); });
 ids.need.value = "orders";
 const document = {
   querySelectorAll(selector) { return selectors[selector] || []; },
   querySelector(selector) { return selector === ".menu" ? menu : selector === ".mobile-nav" ? mobile : null; },
-  getElementById(id) { assert.ok(ids[id], "missing element id " + id); return ids[id]; }
+  getElementById(id) { assert.ok(ids[id], "missing element id " + id); return ids[id]; },
+  createElement() { return element(); },
+  createTextNode(value) { const node = element(); node.textContent = value; return node; }
 };
+
+// Rendered text of a node, including child nodes built with DOM APIs.
+function textOf(node) {
+  return [node.textContent, ...node.children.map(textOf)].join("");
+}
 
 vm.runInNewContext(script, { document, Array, String });
 
 cards[1].fire("click");
 assert.equal(ids["detail-title"].textContent, "Document database");
 assert.equal(cards[1].getAttribute("aria-pressed"), "true");
-assert.match(ids["detail-tags"].innerHTML, /documents/);
+assert.match(textOf(ids["detail-tags"]), /documents/);
 console.log("PASS type card updates its detail panel");
 
 filters[2].fire("click");
@@ -108,8 +121,8 @@ console.log("PASS use-case chooser returns the expected database pattern");
 
 stackToggles[1].fire("click");
 assert.equal(ids["stack-count"].textContent, "1 ADDED");
-assert.match(ids["stack-nodes"].innerHTML, /Redis/);
-assert.match(ids["stack-rationale"].innerHTML, /durable source/);
+assert.match(textOf(ids["stack-nodes"]), /Redis/);
+assert.match(textOf(ids["stack-rationale"]), /durable source/);
 stackToggles[4].fire("click");
 stackToggles[5].fire("click");
 assert.match(ids["stack-warning"].textContent, /operational complexity/);
