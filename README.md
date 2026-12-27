@@ -26,10 +26,15 @@ This is a static site with no build step or server. Open index.html in a modern 
 - An application workflow and architecture diagram
 - An ordered energy data-platform walkthrough, from asset telemetry and edge ingestion to cloud analytics, forecasting, and operator-facing applications
 - An interactive layer explorer that traces input → processing → output and shows how each stage hands data to the next
-- A Google Cloud, AWS, and Azure service map with clear notes about latency, data quality, and local grid-control boundaries
+- A visible energy case study with wind, solar, BESS state-of-charge and power, hydrogen loads, grid import/export, and the telemetry-to-dispatch feedback loop
+- Interactive FCR and aFRR explanations, including the different signals, data fields, storage jobs, and market records each path needs
+- A provider-neutral portfolio-operation workflow showing how an energy platform can combine asset availability, forecasts, market data, bids, activation, authorized dispatch, metered delivery, and settlement
+- A Google Cloud, AWS, and Microsoft Azure service map with example products for ingestion, streaming, data lakes, analytics, and model lifecycle
+- Public European electricity-data context and separate TwinEU WP3 / OSMOSE WP3 research examples for federated digital-twin architecture and grid-supporting BESS
+- Clear notes about latency, data quality, source time versus publication time, and local grid-control boundaries
 - A beginner-friendly explanation of ChatGPT-style Transformer models, LLM data lifecycle, inference speed, and optional retrieval-augmented generation
 - A beginner-friendly GitHub Pages deployment walkthrough
-- Longer architecture, learning roadmap, and deployment guides in the docs folder
+- Longer energy-platform architecture, learning roadmap, and deployment guides in the docs folder
 - A contribution guide, learner feedback issue template, and reuse licenses
 
 ## Run locally
@@ -81,3 +86,4 @@ Suggestions, corrections, accessibility improvements, translations, and new exam
 ## Reuse
 
 Source code is available under the MIT License in LICENSE. Educational text, diagrams, and exercises are available under CC BY 4.0; see LICENSE-CONTENT.md. Keep attribution and license notices when reusing the learning material.
+
