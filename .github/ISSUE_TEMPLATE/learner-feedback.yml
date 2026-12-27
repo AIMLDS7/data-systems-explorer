@@ -1,0 +1,44 @@
+name: Learner feedback
+description: Tell us what helped or confused you while learning
+title: "[Learning feedback]: "
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Page or section
+      description: Where were you in the guide?
+      placeholder: Database field notes — Vector
+    validations:
+      required: true
+  - type: dropdown
+    id: experience
+    attributes:
+      label: How familiar are you with databases?
+      options:
+        - New to databases
+        - Learning the basics
+        - Some hands-on experience
+        - Experienced developer or educator
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to understand?
+      placeholder: I wanted to understand when a document database is useful.
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What worked, or what should be clearer?
+      description: Specific examples help us improve the explanation.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you change or add?
+      render: markdown
+    validations:
+      required: false
