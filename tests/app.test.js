@@ -44,6 +44,9 @@ const filters = [element({ filter: "all" }), element({ filter: "model" }), eleme
 const tabs = ["relational", "document", "keyvalue", "graph", "vector"].map(shape => element({ shape }));
 const stackToggles = ["catalog", "cart", "meaning", "relations", "metrics", "reports"].map(stack => element({ stack }));
 const layerCards = ["asset", "ingest", "transform", "store", "compute", "serve"].map(layer => element({ layer }));
+const reserveTabs = ["fcr", "afrr"].map(reserve => element({ reserve }));
+reserveTabs[0].id = "tab-fcr";
+reserveTabs[1].id = "tab-afrr";
 const mobileLinks = [element(), element()];
 const menu = element();
 menu.setAttribute("aria-expanded", "false");
@@ -56,7 +59,8 @@ const selectors = {
   ".filters button": filters,
   ".tabs button": tabs,
   ".stack-toggle": stackToggles,
-  ".layer-card": layerCards
+  ".layer-card": layerCards,
+  ".reserve-tab": reserveTabs
 };
 const ids = {};
 [
@@ -64,7 +68,8 @@ const ids = {};
   "shape-label", "shape-title", "shape-copy", "shape-question", "preview-label", "preview-code",
   "need", "rec-no", "rec-icon", "rec-title", "rec-copy", "rec-example",
   "stack-count", "stack-nodes", "stack-rationale", "stack-warning",
-  "layer-step", "layer-title", "layer-connection", "layer-input", "layer-work", "layer-output"
+  "layer-step", "layer-title", "layer-connection", "layer-input", "layer-work", "layer-output",
+  "reserve-panel", "reserve-label", "reserve-title", "reserve-copy", "reserve-inputs", "reserve-stores", "reserve-handoff"
 ].forEach(id => { ids[id] = element(); });
 ids.need.value = "orders";
 const document = {
@@ -129,6 +134,17 @@ assert.equal(ids["layer-title"].textContent, "Show + act");
 assert.equal(layerCards[5].getAttribute("aria-pressed"), "true");
 console.log("PASS data layer explorer traces inputs, work, and output connections");
 
+reserveTabs[1].fire("click");
+assert.equal(ids["reserve-title"].textContent, "Restore frequency and area balance.");
+assert.match(ids["reserve-inputs"].textContent, /Activation signal/);
+assert.match(ids["reserve-stores"].textContent, /settlement/);
+assert.equal(ids["reserve-panel"].getAttribute("aria-labelledby"), "tab-afrr");
+assert.equal(reserveTabs[1].getAttribute("aria-selected"), "true");
+reserveTabs[1].fire("keydown", { key: "ArrowLeft", preventDefault() {} });
+assert.equal(reserveTabs[0].focused, true);
+assert.equal(ids["reserve-title"].textContent, "Contain the frequency change.");
+console.log("PASS FCR and aFRR explorer updates reserve-specific data paths and supports keyboard navigation");
+
 const idsInMarkup = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(idsInMarkup.length, new Set(idsInMarkup).size, "HTML ids should be unique");
 for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
@@ -140,6 +156,15 @@ assert.match(html, /role="tablist"/);
 assert.match(html, /aria-controls="mobile-nav"/);
 assert.match(html, /id="layers"/);
 assert.match(html, /href="#layers"/);
+assert.match(html, /href="#energy"/);
+assert.match(html, /href="#cloud"/);
+assert.match(html, /Google Cloud, AWS, and Microsoft Azure/);
+assert.match(html, /FCR and aFRR have different data paths/);
+assert.match(html, /grid import\/export/);
+assert.match(html, /TwinEU · WP3/);
+assert.match(html, /OSMOSE · WP3/);
+assert.match(html, /positive MW means export to the grid/);
+assert.match(html, /role="tablist" aria-label="Explore reserve products"/);
 assert.match(html, /role="group" aria-label="Select a data platform layer"/);
 assert.match(html, /data-layer="asset" role="button" tabindex="0"/);
 assert.match(html, /aria-live="polite" aria-atomic="true"/);
@@ -158,6 +183,9 @@ assert.match(architectureGuide, /time to first token/);
 assert.match(architectureGuide, /vector database/);
 assert.match(architectureGuide, /Amazon Bedrock/);
 assert.match(architectureGuide, /FCR\/aFRR/);
+assert.match(architectureGuide, /generic pattern, not a claim that every operator uses the same design/);
+assert.match(architectureGuide, /TwinEU WP3/);
+assert.match(architectureGuide, /OSMOSE WP3/);
 assert.match(architectureGuide, /Kinesis Data Streams/);
 assert.match(architectureGuide, /Pub\/Sub/);
 assert.match(architectureGuide, /Event Hubs/);
@@ -204,3 +232,4 @@ for (const [foreground, background] of [
   assert.ok(contrast(foreground, background) >= 4.5, "contrast below WCAG AA: " + foreground + " on " + background);
 }
 console.log("PASS core text palette meets WCAG AA contrast");
+
