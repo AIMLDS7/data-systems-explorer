@@ -4,9 +4,9 @@ The learning guide is a static website. It has no server-side code, application 
 
 ## Current live deployment
 
-- Site: [aimlds7.github.io/database-explorer](https://aimlds7.github.io/database-explorer/)
-- Source: [AIMLDS7/database-explorer](https://github.com/AIMLDS7/database-explorer)
-- Publishing: GitHub Pages with the repository's `Publish Database Explorer` workflow
+- Site: [aimlds7.github.io/data-systems-explorer](https://aimlds7.github.io/data-systems-explorer/)
+- Source: [AIMLDS7/data-systems-explorer](https://github.com/AIMLDS7/data-systems-explorer)
+- Publishing: GitHub Pages with the repository's `Publish Data Systems Explorer` workflow
 - Verification: the workflow's syntax and interaction checks passed, the Pages deployment completed, and the published page loaded.
 
 ## Open it locally
@@ -16,7 +16,7 @@ Open index.html in a current desktop or mobile browser. The styles and interacti
 ## Publish with GitHub Pages
 
 1. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source if it is not already selected.
-2. Push a commit to main, or run **Publish Database Explorer** from the **Actions** tab.
+2. Push a commit to main, or run **Publish Data Systems Explorer** from the **Actions** tab.
 3. Open the workflow run and wait for the Deploy job to finish.
 4. Open the Pages URL shown in the deployment summary and follow the navigation, type cards, shape tabs, use-case selector, and stack lab.
 5. Confirm the README's live-site link matches the deployed URL.
@@ -41,4 +41,3 @@ Edit the source files, commit the changes to main, and push. The Pages workflow 
 - Add a contact or issue path for corrections and accessibility feedback.
 - Keep external links pointed to primary documentation where possible.
 - Avoid placing API keys or personal data in this static project.
-

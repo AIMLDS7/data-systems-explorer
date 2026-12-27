@@ -1,4 +1,4 @@
-name: Publish Database Explorer
+name: Publish Data Systems Explorer
 
 on:
   push:

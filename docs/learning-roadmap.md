@@ -46,19 +46,25 @@ Define a small first release: browse books, view a book, create a customer order
 
 Walk through connection setup, schema creation, seed data, read queries, inserts and updates, validation, errors, and migrations. Keep the first implementation focused on one primary database; add specialized stores as optional labs.
 
-### 7. Make it reliable
+### 7. Follow a data platform from source to decision
+
+Use the energy case study to connect physical sources, edge gateways, event ingestion, stream and batch transformations, storage, analytics, forecasting, and applications. Let learners select each stage and inspect its input, work, output, and handoff to the next stage. Teach event time versus ingestion time, units and quality flags, replay, and how to measure p95/p99 freshness. Compare Google Cloud, AWS, and Azure services by layer without implying their products are exact equivalents. Explain ChatGPT-style Transformer models, their training and inference data paths, and how a vector index can supply retrieval context without storing model weights. Explain where PyPSA fits as an optimization and modeling tool.
+
+The ordered walkthrough is in [Data platform architecture](data-platform-architecture.md).
+
+### 8. Make it reliable
 
 Introduce verification with example cases, transaction boundaries, least-privilege access, secret handling, backup and restore, and useful logs. Make clear which steps are local development practices and which matter in production.
 
-### 8. Deploy
+### 9. Deploy
 
 Explain environment configuration, migrations, deployment settings, health checks, and how to confirm the public site is serving the intended version. Use GitHub Pages for this static learning guide.
 
-### 9. Operate and improve
+### 10. Operate and improve
 
 Cover monitoring, slow queries, indexes, capacity, scaling choices, cost awareness, incident notes, and how to roll back a bad release.
 
-### 10. Practice and reference
+### 11. Practice and reference
 
 Finish with a glossary, short quizzes, scenario exercises, a database selection checklist, and links to primary documentation for each database family.
 

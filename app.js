@@ -39,6 +39,21 @@ const choices={orders:["01 — 09","▦","Relational database","Use PostgreSQL t
 document.getElementById("need").addEventListener("change",event=>{const r=choices[event.target.value];document.getElementById("rec-no").textContent=r[0];document.getElementById("rec-icon").textContent=r[1];document.getElementById("rec-title").textContent=r[2];document.getElementById("rec-copy").textContent=r[3];document.getElementById("rec-example").textContent=r[4];});
 const menu=document.querySelector(".menu"),mobile=document.querySelector(".mobile-nav");menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";menu.setAttribute("aria-expanded",String(!open));mobile.hidden=open;});mobile.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mobile.hidden=true;menu.setAttribute("aria-expanded","false");}));
 
+const layerDetails={
+ asset:["01 / SOURCE → INGEST","Asset + edge","Measurements become versioned events the ingestion layer can receive.","Readings from turbine, inverter, battery controller, and meter.","Attach asset identity, units, source time, sequence, and quality. Buffer safely when the network is down.","Versioned telemetry events → Connect + receive"],
+ ingest:["02 / INGEST → PREPARE","Connect + receive","A durable stream or landed file gives processors a stable handoff.","Telemetry events, weather data, and market API or file updates.","Authenticate sources, validate the envelope, keep offsets, and allow consumers to replay.","Buffered event stream → Validate + transform"],
+ transform:["03 / PREPARE → STORE","Validate + transform","Clean, time-aligned events become trustworthy inputs for storage and analysis.","Messages that may be duplicated, late, malformed, or in mixed units.","Validate schema and units, deduplicate, mark quality, and calculate event-time windows.","Validated telemetry + aggregates → Choose storage"],
+ store:["04 / STORE → COMPUTE","Choose by workload","Each prepared record is routed to a store that matches its access pattern.","Validated events, raw source files, asset metadata, schedules, and run records.","Keep replayable raw objects, time-series measurements, relational records, and curated analytical tables.","Versioned history + linked records → Analyze + forecast"],
+ compute:["05 / COMPUTE → SERVE","Analyze + forecast","Queries and model runs turn curated history into metrics, scenarios, and forecasts.","Curated telemetry, schedules, weather, feature definitions, and model versions.","Run SQL, stream rules, PyPSA scenarios, or evaluated ML and Transformer models.","Metrics + forecast + source lineage → Show + explain"],
+ serve:["06 / SERVE → PEOPLE","Show + act","An application presents results with freshness and source context, then records feedback.","Metrics, forecasts, market context, and optional retrieved documents.","Render dashboards or alerts; give an LLM permitted context; audit recommendations and actions.","Operator view + sourced answer → Feedback to data owners"]
+};
+function selectLayer(button){
+ document.querySelectorAll(".layer-card").forEach(item=>{const on=item===button;item.classList.toggle("selected",on);item.setAttribute("aria-pressed",String(on));});
+ const d=layerDetails[button.dataset.layer];
+ ["layer-step","layer-title","layer-connection","layer-input","layer-work","layer-output"].forEach((id,index)=>{document.getElementById(id).textContent=d[index];});
+}
+document.querySelectorAll(".layer-card").forEach(button=>{button.addEventListener("click",()=>selectLayer(button));button.addEventListener("keydown",event=>{if(event.key!=="Enter"&&event.key!==" ")return;event.preventDefault();selectLayer(button);});});
+
 const stackNeeds={
  catalog:{name:"Document store",engine:"MongoDB",data:"book variants",why:"Keep variable book details in documents; keep order and payment ownership in PostgreSQL."},
  cart:{name:"Key-value store",engine:"Redis",data:"cart + session",why:"Cache short-lived cart and session data; PostgreSQL remains the durable source for completed orders."},

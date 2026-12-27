@@ -9,6 +9,7 @@ const script = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const workflow = fs.readFileSync(path.join(root, ".github", "workflows", "pages.yml"), "utf8");
 const feedbackTemplate = fs.readFileSync(path.join(root, ".github", "ISSUE_TEMPLATE", "learner-feedback.yml"), "utf8");
+const architectureGuide = fs.readFileSync(path.join(root, "docs", "data-platform-architecture.md"), "utf8");
 
 function element(dataset = {}) {
   const classes = new Set();
@@ -42,6 +43,7 @@ const cards = [
 const filters = [element({ filter: "all" }), element({ filter: "model" }), element({ filter: "special" })];
 const tabs = ["relational", "document", "keyvalue", "graph", "vector"].map(shape => element({ shape }));
 const stackToggles = ["catalog", "cart", "meaning", "relations", "metrics", "reports"].map(stack => element({ stack }));
+const layerCards = ["asset", "ingest", "transform", "store", "compute", "serve"].map(layer => element({ layer }));
 const mobileLinks = [element(), element()];
 const menu = element();
 menu.setAttribute("aria-expanded", "false");
@@ -53,14 +55,16 @@ const selectors = {
   ".type": cards,
   ".filters button": filters,
   ".tabs button": tabs,
-  ".stack-toggle": stackToggles
+  ".stack-toggle": stackToggles,
+  ".layer-card": layerCards
 };
 const ids = {};
 [
   "detail-no", "detail-title", "detail-summary", "detail-example", "detail-fit", "detail-tags",
   "shape-label", "shape-title", "shape-copy", "shape-question", "preview-label", "preview-code",
   "need", "rec-no", "rec-icon", "rec-title", "rec-copy", "rec-example",
-  "stack-count", "stack-nodes", "stack-rationale", "stack-warning"
+  "stack-count", "stack-nodes", "stack-rationale", "stack-warning",
+  "layer-step", "layer-title", "layer-connection", "layer-input", "layer-work", "layer-output"
 ].forEach(id => { ids[id] = element(); });
 ids.need.value = "orders";
 const document = {
@@ -114,6 +118,17 @@ assert.equal(mobile.hidden, true);
 assert.equal(menu.getAttribute("aria-expanded"), "false");
 console.log("PASS mobile navigation opens and closes");
 
+layerCards[4].fire("click");
+assert.equal(ids["layer-title"].textContent, "Analyze + forecast");
+assert.match(ids["layer-work"].textContent, /PyPSA scenarios/);
+assert.match(ids["layer-output"].textContent, /Show \+ explain/);
+assert.equal(layerCards[4].getAttribute("aria-pressed"), "true");
+assert.equal(layerCards[0].getAttribute("aria-pressed"), "false");
+layerCards[5].fire("keydown", { key: "Enter", preventDefault() {} });
+assert.equal(ids["layer-title"].textContent, "Show + act");
+assert.equal(layerCards[5].getAttribute("aria-pressed"), "true");
+console.log("PASS data layer explorer traces inputs, work, and output connections");
+
 const idsInMarkup = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(idsInMarkup.length, new Set(idsInMarkup).size, "HTML ids should be unique");
 for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
@@ -123,6 +138,27 @@ assert.match(html, /aria-label="Filter types"/);
 assert.match(html, /<label for="need">/);
 assert.match(html, /role="tablist"/);
 assert.match(html, /aria-controls="mobile-nav"/);
+assert.match(html, /id="layers"/);
+assert.match(html, /href="#layers"/);
+assert.match(html, /role="group" aria-label="Select a data platform layer"/);
+assert.match(html, /data-layer="asset" role="button" tabindex="0"/);
+assert.match(html, /aria-live="polite" aria-atomic="true"/);
+assert.match(html, /ChatGPT-style language models/);
+assert.match(html, /TRANSFORMER \/ MODEL/);
+assert.match(html, /RAG \/ OPTIONAL CONTEXT/);
+assert.match(html, /Google Cloud example/);
+assert.match(html, /AWS example/);
+assert.match(html, /Azure example/);
+assert.match(architectureGuide, /event_time/);
+assert.match(architectureGuide, /p95\/p99/);
+assert.match(architectureGuide, /PyPSA/);
+assert.match(architectureGuide, /time to first token/);
+assert.match(architectureGuide, /vector database/);
+assert.match(architectureGuide, /Amazon Bedrock/);
+assert.match(architectureGuide, /FCR\/aFRR/);
+assert.match(architectureGuide, /Kinesis Data Streams/);
+assert.match(architectureGuide, /Pub\/Sub/);
+assert.match(architectureGuide, /Event Hubs/);
 assert.match(css, /@media\(max-width:680px\)/);
 assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(workflow, /branches:\s*- main/);

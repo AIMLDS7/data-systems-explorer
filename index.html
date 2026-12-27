@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A visual, beginner-friendly guide to database types, use cases, data models, and deployment.">
+  <meta name="description" content="A visual, beginner-friendly guide to databases, data platform layers, energy data workflows, cloud services, and deployment.">
   <meta name="theme-color" content="#111b27">
-  <title>Database Explorer — See how databases work</title>
+  <title>Data Systems Explorer — See how data connects</title>
   <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav"><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>database<span>explorer</span></a><nav aria-label="Main"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#path">Project path</a></nav><a class="nav-link" href="#deploy">Deploy guide <b>↗</b></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">☰</button></header>
-  <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#path">Project path</a><a href="#deploy">Deploy guide</a></nav>
+  <header class="nav"><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>data<span>systems explorer</span></a><nav aria-label="Main"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#path">Project path</a><a href="#layers">Data layers</a></nav><a class="nav-link" href="#deploy">Deploy guide <b>↗</b></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">☰</button></header>
+  <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#path">Project path</a><a href="#layers">Data layers</a><a href="#deploy">Deploy guide</a></nav>
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-copy"><p class="eyebrow"><i></i> A visual field guide for beginners</p><h1>One app.<br><em>Many ways</em> to store its data.</h1><p class="lede">Learn what databases do, how they differ, and how to choose one. Start with pictures. Finish with a project you can share.</p><div class="actions"><a class="button lime" href="#types">Explore database types <b>↓</b></a><a class="quiet" href="#path">See the learning path <b>→</b></a></div><div class="stats"><span><b>09</b> database patterns</span><span><b>01</b> example app</span><span><b>00</b> setup to start</span></div></div>
+      <div class="hero-copy"><p class="eyebrow"><i></i> A visual field guide for beginners</p><h1>Data has shapes.<br><em>Systems have layers.</em></h1><p class="lede">Explore database types, trace an energy data platform, and see where cloud services and ChatGPT-style Transformer models fit.</p><div class="actions"><a class="button lime" href="#types">Explore database types <b>↓</b></a><a class="quiet" href="#layers">Trace the data layers <b>→</b></a></div><div class="stats"><span><b>09</b> database patterns</span><span><b>06</b> connected layers</span><span><b>00</b> setup to start</span></div></div>
       <div class="hero-visual" aria-label="A book represented as a table, JSON document, and relationship graph"><div class="visual-caption"><i></i> SAME BOOKSTORE · DIFFERENT SHAPES</div><div class="float table-card"><small>RELATIONAL / TABLE</small><div class="row faint"><span>book_id</span><span>title</span><span>price</span></div><div class="row"><span class="green">BK-07</span><span>Quiet Systems</span><span>$18</span></div><div class="row"><span class="green">BK-12</span><span>Small Worlds</span><span>$24</span></div></div><div class="float doc-card"><small>DOCUMENT / JSON</small><pre>{ <b>"title"</b>: <em>"Quiet Systems"</em>,
   <b>"author"</b>: <em>"A. Rivera"</em>,
   <b>"tags"</b>: [<em>"design"</em>, <em>"systems"</em>] }</pre></div><div class="float graph-card"><small>GRAPH / CONNECTIONS</small><div class="graph"><span>reader</span><i>likes →</i><span class="book-node">book</span><i>← wrote</i><span>author</span></div></div><div class="sticker">data has<br>a shape <b>↗</b></div></div>
@@ -64,8 +64,35 @@
     </section>
     <section class="section path" id="path"><div class="kicker"><b>06</b> FROM FIRST SKETCH TO LIVE APP</div><div class="section-head"><div><h2>The project’s<br>learning path.</h2><p>Database choice is one part of building a complete application.</p></div><span class="stamp">THE<br>BUILD<br>LOOP ↘</span></div><div class="steps"><article><b>01</b><span>⌕</span><div><h3>Understand the problem</h3><p>List what to store, what people need to find, and what must stay consistent.</p></div><small>NEEDS + QUESTIONS</small></article><article><b>02</b><span>⌘</span><div><h3>Model the information</h3><p>Draw entities and connections. Match a data shape to the app’s main queries.</p></div><small>SCHEMA + DATA FLOW</small></article><article><b>03</b><span>⟲</span><div><h3>Build the workflows</h3><p>Connect the app, change records, add useful queries, then handle errors and permissions.</p></div><small>WORKING FEATURES</small></article><article><b>04</b><span>↗</span><div><h3>Deploy and operate</h3><p>Configure secrets, apply migrations, check health, monitor usage, and plan backups.</p></div><small>LIVE + MAINTAINED</small></article></div><div class="architecture"><small>A SMALL APP, IN FOUR LAYERS</small><h3>What talks to what?</h3><div class="flow"><div><b>01</b><strong>Person</strong><small>browser</small></div><i>request →</i><div><b>02</b><strong>App</strong><small>rules + interface</small></div><i>query →</i><div class="db"><b>03</b><strong>Database</strong><small>records + indexes</small></div><i>response →</i><div><b>04</b><strong>Result</strong><small>page or action</small></div></div><p>A database stores and retrieves information. Your application decides how that information is used.</p></div></section>
 
+    <section class="section layers" id="layers">
+      <div class="kicker"><b>07</b> FROM SIGNAL TO DECISION</div>
+      <div class="section-head"><div><h2>Every data layer<br>has a clear job.</h2><p>Follow wind, solar, battery, and market data from measurements to analytics and AI model use.</p></div><a class="layer-guide" href="docs/data-platform-architecture.md">Open the full architecture guide ↗</a></div>
+      <p class="layer-hint">Select a stage to trace what comes in, what happens, and what it passes forward.</p>
+      <div class="layer-map" role="group" aria-label="Select a data platform layer">
+        <article class="layer-card selected" data-layer="asset" role="button" tabindex="0" aria-pressed="true"><b>01 / SENSE</b><h3>Asset + edge</h3><p>Turbine, PV inverter, BESS battery-management system, power-conversion system, and meter create telemetry. A site gateway buffers data when links fail.</p><small>LOCAL SIGNALS · PROTECTION</small></article>
+        <article class="layer-card" data-layer="ingest" role="button" tabindex="0" aria-pressed="false"><b>02 / INGEST</b><h3>Connect + receive</h3><p>Protocol adapters, APIs, files, and event brokers accept readings. Attach asset ID, event time, units, sequence, and schema version at the boundary.</p><small>GATEWAY · API · STREAM</small></article>
+        <article class="layer-card" data-layer="transform" role="button" tabindex="0" aria-pressed="false"><b>03 / PREPARE</b><h3>Validate + transform</h3><p>Check schema and units, handle duplicate and late events, flag bad quality, align timestamps, and calculate windowed summaries.</p><small>QUALITY · EVENT TIME</small></article>
+        <article class="layer-card" data-layer="store" role="button" tabindex="0" aria-pressed="false"><b>04 / STORE</b><h3>Choose by workload</h3><p>Keep raw files in object storage; high-rate history in a time-series store; assets and schedules in relational tables; large reporting data in a warehouse.</p><small>RAW · HOT · RECORDS · OLAP</small></article>
+        <article class="layer-card" data-layer="compute" role="button" tabindex="0" aria-pressed="false"><b>05 / COMPUTE</b><h3>Analyze + forecast</h3><p>Use SQL and stream jobs for metrics, PyPSA for energy-system optimization studies, and tested ML models for wind, solar, load, price, or language tasks.</p><small>RULES · OPTIMIZATION · ML</small></article>
+        <article class="layer-card" data-layer="serve" role="button" tabindex="0" aria-pressed="false"><b>06 / SERVE</b><h3>Show + act</h3><p>Provide dashboards, alerts, forecast outputs, and operator-reviewed recommendations through APIs. Gate any command with authorization and audit trails.</p><small>APPLICATION · HUMAN REVIEW</small></article>
+      </div>
+      <div class="layer-inspector" aria-live="polite" aria-atomic="true"><div class="layer-inspector-head"><small id="layer-step">01 / DATA HANDOFF</small><h3 id="layer-title">Asset + edge</h3><p id="layer-connection">Measurements become a versioned event that the ingestion layer can receive.</p></div><div class="inspector-cell"><small>INPUT</small><p id="layer-input">Readings from turbine, inverter, battery controller, and meter.</p></div><div class="inspector-cell"><small>WORK</small><p id="layer-work">Attach asset identity, units, source time, sequence, and quality. Buffer safely when the network is down.</p></div><div class="inspector-cell"><small>OUTPUT → NEXT LAYER</small><p id="layer-output">Versioned telemetry events → Connect + receive</p></div></div>
+      <div class="layer-flow"><b>EXAMPLE PATH</b><span>Site sensor</span><i>→</i><span>Edge gateway</span><i>→</i><span>Event stream</span><i>→</i><span>Quality + transform</span><i>→</i><span>Time-series + lake</span><i>→</i><span>Analytics + model</span><i>→</i><span>Operator view</span></div>
+      <div class="provider-block"><div class="provider-heading"><div><small>CLOUD SERVICE EXAMPLES</small><h3>Similar layers, different products.</h3></div><p>These are illustrative mappings by job. Services are not exact one-to-one equivalents, and a real platform may mix managed services, open-source tools, and on-site systems.</p></div>
+        <div class="table-scroll"><table><caption class="sr-only">Examples of cloud data services by platform layer</caption><thead><tr><th scope="col">Layer / job</th><th scope="col">Google Cloud example</th><th scope="col">AWS example</th><th scope="col">Azure example</th></tr></thead><tbody>
+          <tr><th scope="row">Event ingestion</th><td>Pub/Sub</td><td>Kinesis Data Streams or Amazon MSK</td><td>Event Hubs</td></tr>
+          <tr><th scope="row">Stream processing</th><td>Dataflow (Apache Beam)</td><td>Managed Service for Apache Flink, AWS Glue streaming, or Lambda</td><td>Stream Analytics or Azure Functions</td></tr>
+          <tr><th scope="row">Raw data lake</th><td>Cloud Storage</td><td>Amazon S3</td><td>Data Lake Storage Gen2</td></tr>
+          <tr><th scope="row">Warehouse / analytics</th><td>BigQuery</td><td>Redshift, Athena, or purpose-built analytics</td><td>Microsoft Fabric or Synapse Analytics</td></tr>
+          <tr><th scope="row">Model lifecycle</th><td>Vertex AI</td><td>Amazon SageMaker AI</td><td>Azure Machine Learning</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="meaning-grid"><article><small>TRANSFORMER / MODEL</small><h3>Tokens → attention → next token.</h3><p>ChatGPT-style language models use Transformer-family neural networks. Text is split into tokens; stacked attention and feed-forward layers compute context; the model predicts and generates tokens. Exact product internals vary and may not be public.</p></article><article><small>LLM / DATA LIFECYCLE</small><h3>Prepare, train, evaluate, serve.</h3><p>Governed datasets are cleaned and tokenized, models are trained or adapted on accelerator infrastructure, then evaluated, versioned, and exposed through inference services. The prompt is processed at request time; generation adds tokens over time.</p></article><article><small>RAG / OPTIONAL CONTEXT</small><h3>Retrieve records beside the model.</h3><p>A vector index can find relevant manuals, reports, or market rules and pass selected text into a prompt. It stores embeddings and references, not the Transformer’s weights or the language model itself.</p></article></div>
+      <div class="latency-note"><strong>Speed has more than one meaning.</strong><span>Measure source-to-use freshness, end-to-end p50/p95/p99 latency, throughput, and recovery. For LLMs, track time to first token and output tokens per second under stated load. Keep protection and fast control on engineered local systems; cloud streams serve monitoring and analytics. Public market data follows publication schedules and may lag physical events.</span></div>
+    </section>
+
     <section class="section deploy" id="deploy">
-      <div class="kicker"><b>07</b> GET IT INTO THE WORLD</div>
+      <div class="kicker"><b>08</b> GET IT INTO THE WORLD</div>
       <div class="deploy-grid">
         <div>
           <h2>Make it real.<br><em>Make it reachable.</em></h2>
@@ -73,16 +100,15 @@
           <a class="button dark" href="https://docs.github.com/en/pages/getting-started-with-github-pages" target="_blank" rel="noreferrer">GitHub Pages instructions <b>↗</b></a>
         </div>
         <div class="deploy-list">
-          <article><b>01</b><div><strong>Create a public repository</strong><p>Name it database-explorer and add these files.</p></div></article>
+          <article><b>01</b><div><strong>Create a public repository</strong><p>Name it data-systems-explorer and add these files.</p></div></article>
           <article><b>02</b><div><strong>Push the project to GitHub</strong><p>Commit the files to the main branch.</p></div></article>
           <article><b>03</b><div><strong>Choose the Actions workflow</strong><p>Settings → Pages → GitHub Actions. This repository is already configured.</p></div></article>
-          <article><b>04</b><div><strong>Share the live guide</strong><p><a href="https://aimlds7.github.io/database-explorer/">Open Database Explorer ↗</a>. A push to main runs checks and publishes updates.</p></div></article>
+          <article><b>04</b><div><strong>Share the live guide</strong><p><a href="https://aimlds7.github.io/data-systems-explorer/">Open Data Systems Explorer ↗</a>. A push to main runs checks and publishes updates.</p></div></article>
         </div>
       </div>
-      <div class="terminal"><small>FIRST PUSH / TERMINAL</small><pre><code>git init&#10;git add .&#10;git commit -m "Build Database Explorer"&#10;git branch -M main&#10;git remote add origin https://github.com/AIMLDS7/database-explorer.git&#10;git push -u origin main</code></pre></div>
+      <div class="terminal"><small>FIRST PUSH / TERMINAL</small><pre><code>git init&#10;git add .&#10;git commit -m "Build Data Systems Explorer"&#10;git branch -M main&#10;git remote add origin https://github.com/AIMLDS7/data-systems-explorer.git&#10;git push -u origin main</code></pre></div>
     </section>
   </main>
-  <footer><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>database<span>explorer</span></a><span>Made to make databases easier to see.</span><a href="#top">Back to top ↑</a></footer>
+  <footer><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>data<span>systems explorer</span></a><span>Made to make data systems easier to see.</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
-
