@@ -31,6 +31,45 @@ Imagine a portfolio with wind turbines, solar inverters, a battery energy storag
 
 FCR means frequency containment reserve; aFRR means automatic frequency restoration reserve. Keep the product, direction, unit, interval, market area, source, and publication time explicit. Exact terminology, resolution, and rules depend on the market and system operator. A public transparency feed is not the same thing as a private operational telemetry stream.
 
+### A real-time flexibility platform, without the company branding
+
+An operator or portfolio platform can sit between asset owners, market interfaces, and site energy-management systems. The following is a generic pattern, not a claim that every operator uses the same design:
+
+```text
+Wind / solar / BESS / flexible load
+        │ measured power, state of charge, availability, limits
+        ▼
+Site controller + secure gateway ──→ telemetry stream ──→ time-series history
+        ▲                                      │                   │
+        │ validated dispatch                  ├──→ quality checks ├──→ forecast / optimization
+        │                                      │                   ▲
+        └── site EMS ← portfolio operator ← market data + weather ─┘
+                 │              │
+                 └── measured delivery + events → settlement and audit records
+```
+
+In practice, the platform needs to join several different data paths: equipment telemetry and constraints; weather and renewable forecasts; day-ahead, intraday, and balancing-market context; portfolio availability; accepted schedules or awards; and, where applicable, a balancing activation signal. It can calculate eligible flexibility, prepare market submissions, and coordinate assets after an accepted position. The local site controller remains responsible for its permitted operating envelope and equipment protections. Do not model a cloud analytics path as a direct safety or protection loop.
+
+For a teaching example, use a declared signed-power convention such as **positive = export to the grid; negative = import from the grid**. Battery charging will then often appear as import and discharging as export. This is only an example: reconcile the sign convention across each meter, asset controller, market API, and reporting dataset before combining values.
+
+FCR is the reserve process that contains and stabilizes frequency following an imbalance. aFRR is an automatically activated frequency-restoration reserve used to move the system back toward its frequency and area-balance targets and help replace previously activated FCR. FCR and aFRR therefore use related telemetry but do not have identical control/data paths:
+
+| Learning path | Signals and state to follow | Useful records/stores |
+| --- | --- | --- |
+| FCR | Frequency; measured active power response; available reserve; BESS state of charge, headroom, and limits; event/source time and quality | High-rate event/telemetry stream and time-series history; relational prequalification, availability, obligation, and audit records |
+| aFRR | Activation direction and request/setpoint; available flexibility; BESS state of charge and limits; delivered power and interval; market-area and source metadata | Ordered control events and time-series response; relational capacity, bids, awards, activations, settlement, and audit records |
+
+These are educational data fields, not a universal interface specification. Market rules, activation methods, timing, prequalification, metering, and settlement vary across regions and products. A public balancing-data publication can be delayed relative to a private operational signal, so preserve both source event time and publication/ingestion time.
+
+European reference points: the [ENTSO-E Transparency Platform](https://www.entsoe.eu/data/transparency-platform/) publishes electricity generation, load, transmission, and balancing information; the platform’s dataset definitions and publication rules determine what is available and when. The [ENTSO-E FCR Cooperation](https://www.entsoe.eu/network_codes/eb/fcr/) and the EU [System Operation Guideline](https://eur-lex.europa.eu/eli/reg/2017/1485/oj) provide regulatory/process context. Check the dataset and national TSO rules before treating any published series as a live activation feed.
+
+### Two distinct European research examples
+
+- **TwinEU WP3** is “Open Architecture and Design for pan-European Federated Data Space-enabled Digital Twin.” Its deliverable D3.2 describes functional and technical specifications and links use cases to a federated digital-twin design. This is an architecture, interoperability, and data-space reference; do not describe TwinEU WP3 itself as a specific battery demonstration. See the [TwinEU D3.2 deliverable](https://twineu.net/wp-content/uploads/2025/09/TwinEU_D3.2_v1.0.pdf).
+- **OSMOSE WP3** is a separate project/work package focused on grid-forming controls and multi-service hybrid storage. Its project page describes BESS demonstrations and grid-support use cases, making it a closer reference for battery response and power-electronics control. See [OSMOSE WP3](https://www.osmose-h2020.eu/project-overview/wp3/).
+
+The relationship is useful for learners: digital-twin architecture connects models and datasets across systems; BESS research tests storage and grid-support capabilities; public market data provides one input to planning and analytics; site telemetry and control remain separate operational flows.
+
 ## The six layers
 
 ### 1. Assets and edge
@@ -183,4 +222,6 @@ Each provider has more than one valid design. Some teams run open-source Kafka, 
 - Microsoft Azure: [Event Hubs overview](https://learn.microsoft.com/azure/event-hubs/event-hubs-about) and [stream processing reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics).
 - AI model foundations and serving: [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Google Cloud generative AI application overview](https://docs.cloud.google.com/docs/ai-ml/generative-ai/develop-generative-ai-application), [Amazon Bedrock overview](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html), and [Microsoft Foundry Models overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview).
 - Grid and weather data: [ENTSO-E Transparency Platform](https://www.entsoe.eu/data/transparency-platform/) and [Copernicus ERA5 reanalysis](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview). Check each dataset’s publication time and temporal meaning before treating it as live telemetry.
-- Digital twins and models: [TwinEU public deliverables](https://twineu.net/) and [PyPSA design guide](https://docs.pypsa.org/stable/user-guide/design/).
+- Reserve services: [ENTSO-E FCR Cooperation](https://www.entsoe.eu/network_codes/eb/fcr/), the [EU System Operation Guideline](https://eur-lex.europa.eu/eli/reg/2017/1485/oj), and [ENTSO-E Electricity Balancing in Europe](https://eepublicdownloads.entsoe.eu/clean-documents/Network%20codes%20documents/NC%20EB/entso-e_balancing-in%20_europe_report_Nov2018_web.pdf).
+- Digital twins and storage demonstrations: [TwinEU D3.2](https://twineu.net/wp-content/uploads/2025/09/TwinEU_D3.2_v1.0.pdf), [OSMOSE WP3](https://www.osmose-h2020.eu/project-overview/wp3/), and the [PyPSA design guide](https://docs.pypsa.org/stable/user-guide/design/).
+
