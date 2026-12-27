@@ -9,11 +9,11 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav"><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>data<span>systems explorer</span></a><nav aria-label="Main"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#path">Project path</a><a href="#layers">Data layers</a></nav><a class="nav-link" href="#deploy">Deploy guide <b>↗</b></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">☰</button></header>
-  <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#path">Project path</a><a href="#layers">Data layers</a><a href="#deploy">Deploy guide</a></nav>
+  <header class="nav"><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>data<span>systems explorer</span></a><nav aria-label="Main"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#layers">Data layers</a><a href="#energy">Energy case</a><a href="#cloud">Cloud map</a></nav><a class="nav-link" href="#deploy">Deploy guide <b>↗</b></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">☰</button></header>
+  <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#layers">Data layers</a><a href="#energy">Energy case</a><a href="#cloud">Cloud map</a><a href="#deploy">Deploy guide</a></nav>
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-copy"><p class="eyebrow"><i></i> A visual field guide for beginners</p><h1>Data has shapes.<br><em>Systems have layers.</em></h1><p class="lede">Explore database types, trace an energy data platform, and see where cloud services and ChatGPT-style Transformer models fit.</p><div class="actions"><a class="button lime" href="#types">Explore database types <b>↓</b></a><a class="quiet" href="#layers">Trace the data layers <b>→</b></a></div><div class="stats"><span><b>09</b> database patterns</span><span><b>06</b> connected layers</span><span><b>00</b> setup to start</span></div></div>
+      <div class="hero-copy"><p class="eyebrow"><i></i> A visual field guide for beginners</p><h1>Data has shapes.<br><em>Systems have layers.</em></h1><p class="lede">Explore database types, trace an energy data platform, and see where cloud services and ChatGPT-style Transformer models fit.</p><div class="actions"><a class="button lime" href="#types">Explore database types <b>↓</b></a><a class="quiet" href="#energy">Explore the energy example <b>→</b></a></div><div class="hero-topics" aria-label="Jump to energy and cloud examples"><span>ENERGY</span><a href="#energy">Wind · solar · BESS · grid import/export · FCR · aFRR · hydrogen ↗</a><span>CLOUD</span><a href="#cloud">Google Cloud · AWS · Microsoft Azure ↗</a></div><div class="stats"><span><b>09</b> database patterns</span><span><b>06</b> connected layers</span><span><b>00</b> setup to start</span></div></div>
       <div class="hero-visual" aria-label="A book represented as a table, JSON document, and relationship graph"><div class="visual-caption"><i></i> SAME BOOKSTORE · DIFFERENT SHAPES</div><div class="float table-card"><small>RELATIONAL / TABLE</small><div class="row faint"><span>book_id</span><span>title</span><span>price</span></div><div class="row"><span class="green">BK-07</span><span>Quiet Systems</span><span>$18</span></div><div class="row"><span class="green">BK-12</span><span>Small Worlds</span><span>$24</span></div></div><div class="float doc-card"><small>DOCUMENT / JSON</small><pre>{ <b>"title"</b>: <em>"Quiet Systems"</em>,
   <b>"author"</b>: <em>"A. Rivera"</em>,
   <b>"tags"</b>: [<em>"design"</em>, <em>"systems"</em>] }</pre></div><div class="float graph-card"><small>GRAPH / CONNECTIONS</small><div class="graph"><span>reader</span><i>likes →</i><span class="book-node">book</span><i>← wrote</i><span>author</span></div></div><div class="sticker">data has<br>a shape <b>↗</b></div></div>
@@ -78,7 +78,7 @@
       </div>
       <div class="layer-inspector" aria-live="polite" aria-atomic="true"><div class="layer-inspector-head"><small id="layer-step">01 / DATA HANDOFF</small><h3 id="layer-title">Asset + edge</h3><p id="layer-connection">Measurements become a versioned event that the ingestion layer can receive.</p></div><div class="inspector-cell"><small>INPUT</small><p id="layer-input">Readings from turbine, inverter, battery controller, and meter.</p></div><div class="inspector-cell"><small>WORK</small><p id="layer-work">Attach asset identity, units, source time, sequence, and quality. Buffer safely when the network is down.</p></div><div class="inspector-cell"><small>OUTPUT → NEXT LAYER</small><p id="layer-output">Versioned telemetry events → Connect + receive</p></div></div>
       <div class="layer-flow"><b>EXAMPLE PATH</b><span>Site sensor</span><i>→</i><span>Edge gateway</span><i>→</i><span>Event stream</span><i>→</i><span>Quality + transform</span><i>→</i><span>Time-series + lake</span><i>→</i><span>Analytics + model</span><i>→</i><span>Operator view</span></div>
-      <div class="provider-block"><div class="provider-heading"><div><small>CLOUD SERVICE EXAMPLES</small><h3>Similar layers, different products.</h3></div><p>These are illustrative mappings by job. Services are not exact one-to-one equivalents, and a real platform may mix managed services, open-source tools, and on-site systems.</p></div>
+      <div class="provider-block" id="cloud"><div class="provider-heading"><div><small>CLOUD SERVICE EXAMPLES</small><h3>Google Cloud, AWS, and Microsoft Azure.</h3></div><p>Follow the same data jobs across three cloud platforms. These are illustrative mappings, not exact one-to-one equivalents; real systems often combine cloud, open-source, and on-site tools.</p></div>
         <div class="table-scroll"><table><caption class="sr-only">Examples of cloud data services by platform layer</caption><thead><tr><th scope="col">Layer / job</th><th scope="col">Google Cloud example</th><th scope="col">AWS example</th><th scope="col">Azure example</th></tr></thead><tbody>
           <tr><th scope="row">Event ingestion</th><td>Pub/Sub</td><td>Kinesis Data Streams or Amazon MSK</td><td>Event Hubs</td></tr>
           <tr><th scope="row">Stream processing</th><td>Dataflow (Apache Beam)</td><td>Managed Service for Apache Flink, AWS Glue streaming, or Lambda</td><td>Stream Analytics or Azure Functions</td></tr>
@@ -91,8 +91,43 @@
       <div class="latency-note"><strong>Speed has more than one meaning.</strong><span>Measure source-to-use freshness, end-to-end p50/p95/p99 latency, throughput, and recovery. For LLMs, track time to first token and output tokens per second under stated load. Keep protection and fast control on engineered local systems; cloud streams serve monitoring and analytics. Public market data follows publication schedules and may lag physical events.</span></div>
     </section>
 
+    <section class="section energy-case" id="energy">
+      <div class="kicker"><b>08</b> ENERGY SYSTEMS / LIVE DATA TO MARKET ACTION</div>
+      <div class="section-head"><div><h2>One battery.<br><em>Many connected decisions.</em></h2><p>Here’s the concrete energy example: renewable generation, a battery, grid flows, reserve products, a portfolio platform, and the data systems connecting them.</p></div><a class="layer-guide" href="docs/data-platform-architecture.md">Open the detailed architecture ↗</a></div>
+
+      <div class="energy-loop" aria-label="Energy data and dispatch flow">
+        <article><small>01 / PHYSICAL ASSETS</small><h3>Wind · solar · BESS</h3><p>Turbines and PV inverters report generation. The battery system reports state of charge, power, alarms, and operating limits. Hydrogen equipment can add flexible electrical demand.</p><b>MW · MWh · SOC · LIMITS</b></article>
+        <i aria-hidden="true">→</i>
+        <article><small>02 / GRID CONNECTION</small><h3>Import ↔ export</h3><p>A meter records power and energy at the connection point. A site energy-management system coordinates assets and enforces local equipment limits.</p><b>POWER · ENERGY · QUALITY</b></article>
+        <i aria-hidden="true">→</i>
+        <article><small>03 / DATA PLATFORM</small><h3>Collect · validate · store</h3><p>Gateways and APIs carry events to stream processing. Time-series storage keeps telemetry; relational records hold asset, schedule, bid, award, and audit data.</p><b>EVENT TIME · UNITS · LINEAGE</b></article>
+        <i aria-hidden="true">→</i>
+        <article><small>04 / PORTFOLIO PLATFORM</small><h3>Forecast · optimize · dispatch</h3><p>An operator platform combines asset availability, forecasts, market prices, schedules, and activation messages. It proposes bids and dispatches through authorized site interfaces.</p><b>AVAILABILITY · BID · SETPOINT</b></article>
+        <i aria-hidden="true">→</i>
+        <article><small>05 / CLOSE THE LOOP</small><h3>Measure · reconcile · learn</h3><p>Return battery and meter measurements, compare delivery with the instruction, record market outcomes, and update the next forecast and asset availability.</p><b>DELIVERY · SETTLEMENT · FEEDBACK</b></article>
+      </div>
+
+      <div class="energy-notes">
+        <article class="direction-note"><small>READ THE METER</small><h3>Import and export need a sign convention.</h3><p>For this example, <strong>positive MW means export to the grid</strong> and <strong>negative MW means import from the grid</strong>. Charging often appears as import and discharging as export. Real systems must confirm each meter and market interface convention.</p></article>
+        <article class="reserve-note"><small>PUBLIC DATA + LIVE TELEMETRY</small><h3>They describe different clocks.</h3><p>Private site telemetry can be frequent and operational. The ENTSO-E Transparency Platform publishes European generation, load, transmission, and balancing information on its publication schedule. Keep event time and publication time so learners don’t mistake a published market record for a live control signal.</p><a href="https://www.entsoe.eu/data/transparency-platform/" target="_blank" rel="noreferrer">Explore ENTSO-E public data ↗</a></article>
+      </div>
+
+      <div class="reserve-explorer">
+        <div><small>RESERVE PRODUCTS / SELECT TO TRACE THE DATA</small><h3>FCR and aFRR have different data paths.</h3><p>Both support system balancing, but the control signal and the information recorded around delivery differ. Exact qualification and product rules depend on the market and system operator.</p></div>
+        <div class="reserve-tabs" role="tablist" aria-label="Explore reserve products"><button class="reserve-tab selected" id="tab-fcr" role="tab" aria-selected="true" aria-controls="reserve-panel" tabindex="0" data-reserve="fcr">FCR</button><button class="reserve-tab" id="tab-afrr" role="tab" aria-selected="false" aria-controls="reserve-panel" tabindex="-1" data-reserve="afrr">aFRR</button></div>
+        <article class="reserve-panel" id="reserve-panel" role="tabpanel" aria-labelledby="tab-fcr" aria-live="polite"><div><small id="reserve-label">FREQUENCY CONTAINMENT RESERVE</small><h4 id="reserve-title">Contain the frequency change.</h4><p id="reserve-copy">After a system imbalance, qualified resources automatically change active power to help contain and stabilize frequency. The data story follows frequency, measured battery power, available reserve, state of charge, and equipment limits.</p></div><div class="reserve-data"><small>DATA TO CONNECT</small><p id="reserve-inputs">Frequency + battery MW + state of charge + available headroom + timestamp + quality</p><small>STORES / WORKLOADS</small><p id="reserve-stores">Fast telemetry stream and time-series history; relational records for prequalification, availability, obligations, and audit.</p></div><div class="reserve-handoff"><b>FREQUENCY / ASSET SIGNAL</b><i>→</i><b>LOCAL BATTERY CONTROL</b><i>→</i><b>METERED RESPONSE + HISTORY</b></div></article>
+      </div>
+
+      <div class="research-map">
+        <div class="research-intro"><small>EU RESEARCH / KEEP THE PROJECTS STRAIGHT</small><h3>Digital twin, BESS control, and market data are related layers.</h3><p>These public research examples connect the architecture to real European work without turning the lesson into a product endorsement.</p></div>
+        <article><small>TwinEU · WP3</small><h4>Federated digital-twin architecture</h4><p>WP3 defines open architecture and design for a pan-European, data-space-enabled digital twin. Treat it as the architecture/interoperability layer; it is not itself a “smart BESS” demo.</p><a href="https://twineu.net/wp-content/uploads/2025/09/TwinEU_D3.2_v1.0.pdf" target="_blank" rel="noreferrer">Read TwinEU deliverable D3.2 ↗</a></article>
+        <article><small>OSMOSE · WP3</small><h4>Grid-forming, multi-service BESS</h4><p>This separate EU research project investigated grid-forming controls and experimentally validated a battery system providing multiple grid services. It is the closer example for BESS response and grid-support controls.</p><a href="https://www.osmose-h2020.eu/project-overview/wp3/" target="_blank" rel="noreferrer">Read OSMOSE WP3 ↗</a></article>
+        <article><small>PYPSA · PLANNING / STUDY</small><h4>Model scenarios from curated data.</h4><p>PyPSA can model networks, generation, loads, storage, and conversion such as hydrogen. Use it for system analysis and optimization studies; it is not the site telemetry broker or fast control loop.</p><a href="https://docs.pypsa.org/stable/user-guide/design/" target="_blank" rel="noreferrer">Read the PyPSA design guide ↗</a></article>
+      </div>
+    </section>
+
     <section class="section deploy" id="deploy">
-      <div class="kicker"><b>08</b> GET IT INTO THE WORLD</div>
+      <div class="kicker"><b>09</b> GET IT INTO THE WORLD</div>
       <div class="deploy-grid">
         <div>
           <h2>Make it real.<br><em>Make it reachable.</em></h2>
@@ -112,3 +147,4 @@
   <footer><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>data<span>systems explorer</span></a><span>Made to make data systems easier to see.</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
+
