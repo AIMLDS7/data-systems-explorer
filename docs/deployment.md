@@ -2,6 +2,13 @@
 
 The learning guide is a static website. It has no server-side code, application dependencies, database connection, or build command. The GitHub Actions workflow installs Node.js, runs the project checks, then publishes the static files after each push to main.
 
+## Current live deployment
+
+- Site: [aimlds7.github.io/database-explorer](https://aimlds7.github.io/database-explorer/)
+- Source: [AIMLDS7/database-explorer](https://github.com/AIMLDS7/database-explorer)
+- Publishing: GitHub Pages with the repository's `Publish Database Explorer` workflow
+- Verification: the workflow's syntax and interaction checks passed, the Pages deployment completed, and the published page loaded.
+
 ## Open it locally
 
 Open index.html in a current desktop or mobile browser. The styles and interactions are loaded from the neighboring styles.css and app.js files.
@@ -12,7 +19,7 @@ Open index.html in a current desktop or mobile browser. The styles and interacti
 2. Push a commit to main, or run **Publish Database Explorer** from the **Actions** tab.
 3. Open the workflow run and wait for the Deploy job to finish.
 4. Open the Pages URL shown in the deployment summary and follow the navigation, type cards, shape tabs, use-case selector, and stack lab.
-5. Add the verified URL to the top of the repository README.
+5. Confirm the README's live-site link matches the deployed URL.
 
 The workflow uses GitHub’s supported configure, artifact upload, and deploy actions. See the [GitHub Pages custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for current instructions.
 
@@ -34,3 +41,4 @@ Edit the source files, commit the changes to main, and push. The Pages workflow 
 - Add a contact or issue path for corrections and accessibility feedback.
 - Keep external links pointed to primary documentation where possible.
 - Avoid placing API keys or personal data in this static project.
+
