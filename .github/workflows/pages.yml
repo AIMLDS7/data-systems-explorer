@@ -1,4 +1,5 @@
-push:
+
+  push:
     branches:
       - main
   pull_request:
@@ -10,6 +11,14 @@ permissions:
   cancel-in-progress: true
 
 jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
   check:
     runs-on: ubuntu-latest
     steps:
@@ -17,6 +26,9 @@ jobs:
         run: |
           node --check app.js
           node tests/app.test.js
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the static site
       - name: Stage the static site
         run: |
           rm -rf _site
@@ -25,6 +37,7 @@ jobs:
       - name: Upload the static site artifact
         uses: actions/upload-pages-artifact@v4
         with:
+          path: .
           path: _site
 
   deploy:
