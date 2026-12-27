@@ -149,6 +149,8 @@ assert.match(html, /RAG \/ OPTIONAL CONTEXT/);
 assert.match(html, /Google Cloud example/);
 assert.match(html, /AWS example/);
 assert.match(html, /Azure example/);
+assert.match(html, /Amazon Bedrock/);
+assert.match(html, /Microsoft Foundry Models/);
 assert.match(architectureGuide, /event_time/);
 assert.match(architectureGuide, /p95\/p99/);
 assert.match(architectureGuide, /PyPSA/);
