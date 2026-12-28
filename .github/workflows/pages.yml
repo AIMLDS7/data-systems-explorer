@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
@@ -21,20 +21,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Run project checks
         run: |
           node --check app.js
           node tests/app.test.js
+      - name: Stage the static site
+        run: |
+          rm -rf _site
+          mkdir _site
+          cp index.html app.js styles.css _site/
+      - name: Upload the static site artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
 
   deploy:
     if: github.event_name != 'pull_request'
     needs: check
-    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -42,19 +50,10 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Stage static site
-        run: |
-          mkdir -p _site
-          cp index.html app.js styles.css _site/
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
