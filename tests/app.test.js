@@ -207,7 +207,7 @@ assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(workflow, /branches:\s*- main/);
 assert.match(workflow, /pages:\s*write/);
 assert.match(workflow, /id-token:\s*write/);
-assert.match(workflow, /actions\/deploy-pages@v4/);
+assert.match(workflow, /actions\/deploy-pages@v5/);
 assert.match(feedbackTemplate, /name: Learner feedback/);
 const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const openTags = [];
