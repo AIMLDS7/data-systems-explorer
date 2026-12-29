@@ -13,12 +13,12 @@
   <meta name="twitter:description" content="A visual field guide to databases, data platform layers, energy data workflows, cloud services, and Transformer models.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111b27'/%3E%3Crect x='7' y='18' width='4' height='7' rx='1.5' fill='%23cafa72'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1.5' fill='%23cafa72'/%3E%3Crect x='21' y='15' width='4' height='10' rx='1.5' fill='%23cafa72'/%3E%3C/svg%3E">
   <title>Data Systems Explorer — See how data connects</title>
-  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script type="module" src="lab.js"></script>
 </head>
 <body>
   <div id="scroll-progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav"><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>data<span>systems explorer</span></a><nav aria-label="Main"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#layers">Data layers</a><a href="#energy">Energy case</a><a href="#cloud">Cloud map</a></nav><a class="nav-link" href="#deploy">Deploy guide <b>↗</b></a><button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav"><span aria-hidden="true">☰</span></button></header>
+  <header class="nav"><a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>data<span>systems explorer</span></a><nav aria-label="Main"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#layers">Data layers</a><a href="#energy">Energy case</a><a href="#lab">Data Lab</a><a href="#cloud">Cloud map</a></nav><a class="nav-link" href="#deploy">Deploy guide <b>↗</b></a><button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav"><span aria-hidden="true">☰</span></button></header>
   <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile"><a href="#types">Explore types</a><a href="#choose">Choose one</a><a href="#stack">Stack lab</a><a href="#layers">Data layers</a><a href="#energy">Energy case</a><a href="#cloud">Cloud map</a><a href="#deploy">Deploy guide</a></nav>
   <noscript><div class="noscript-note"><strong>JavaScript is off.</strong> You can still read the guide — the interactive labs (type cards, shape tabs, stack builder, layer explorer) need JavaScript. Start with the <a href="https://github.com/AIMLDS7/data-systems-explorer/blob/main/docs/data-platform-architecture.md">architecture guide</a> or the <a href="https://github.com/AIMLDS7/data-systems-explorer/blob/main/docs/learning-roadmap.md">learning roadmap</a>.</div></noscript>
   <main id="main" tabindex="-1">
@@ -142,8 +142,26 @@ BK-12   | Small Worlds   | 24.00
       </div>
     </section>
 
+    <section class="section lab-section" id="lab">
+      <div class="kicker"><b>09</b> APPLY THE LAYERS TO YOUR OWN DATA</div>
+      <div class="section-head"><div><h2>Data Lab: analyze<br>your own file.</h2><p>Everything above was theory. Now run the same pipeline — ingest, validate, profile, serve — on a real file, entirely in your browser. The engine infers column types, scores quality with a defined model, and recommends charts by type and shape.</p></div><span class="stamp">RUNS<br>LOCALLY<br>↘</span></div>
+      <div class="lab-shell">
+        <div class="lab-input">
+          <div class="dropzone" id="lab-dropzone" tabindex="0" role="button" aria-label="Drop a CSV, TSV, or JSON file here, or press Enter to browse for a file">
+            <b>Drop a CSV, TSV, or JSON file</b>
+            <span>or <label for="lab-file" class="browse">browse your files</label> — nothing is uploaded; parsing runs in a Web Worker.</span>
+            <input type="file" id="lab-file" accept=".csv,.tsv,.txt,.json,application/json,text/csv" hidden>
+          </div>
+          <div class="lab-samples"><span>TRY A SAMPLE</span><button type="button" id="lab-sample-csv">Energy CSV</button><button type="button" id="lab-sample-json">Nested JSON</button></div>
+          <p class="lab-status" id="lab-status" aria-live="polite"></p>
+        </div>
+        <div class="lab-results" id="lab-results" hidden></div>
+      </div>
+      <div class="lab-note"><b>↗</b><p><strong>How it works:</strong> a dependency-free engine parses the file, infers each column’s type (integer, number, date, category, text…), profiles it, and scores quality from completeness, validity, uniqueness, and consistency. Charts are chosen by explicit rules — numeric columns get histograms and box plots, categories get bar charts, time + value pairs get line charts. The same engine is covered by automated tests in <code>tests/engine.test.mjs</code>.</p></div>
+    </section>
+
     <section class="section deploy" id="deploy">
-      <div class="kicker"><b>09</b> GET IT INTO THE WORLD</div>
+      <div class="kicker"><b>10</b> GET IT INTO THE WORLD</div>
       <div class="deploy-grid">
         <div>
           <h2>Make it real.<br><em>Make it reachable.</em></h2>
